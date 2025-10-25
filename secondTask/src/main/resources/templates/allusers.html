@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Users List</title>
+</head>
+<body>
+<h2>All Users</h2>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>DOB</th>
+    <th>Courses</th>
+    <th>House No</th>
+    <th>Village</th>
+    <th>District</th>
+    <th>State</th>
+    <th>Pincode</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr th:each="user : ${users}">
+    <td th:text="${user.name}"></td>
+    <td th:text="${user.rollno}"></td>
+    <td th:text="${user.dob}"></td>
+    <td th:text="${user.courses}"></td>
+
+    <!-- Address fields -->
+    <td th:text="${user.address.houseno}"></td>
+    <td th:text="${user.address.village}"></td>
+    <td th:text="${user.address.district}"></td>
+    <td th:text="${user.address.state}"></td>
+    <td th:text="${user.address.pincode}"></td>
+
+    <td>
+      <a th:href="@{deleteUser/{rollno}(rollno=${user.rollno})}"
+         onclick="return confirm('Are you sure you want to delete this user?');">
+        Delete
+      </a>
+    </td>
+
+
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

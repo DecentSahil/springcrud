@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f7f8fa;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+        .courses label {
+            display: inline-block;
+            margin-right: 10px;
+            font-weight: normal;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .section-title {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #444;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Student Information Form</h2>
+    <form action="/submitForm" method="post">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="rollno">Roll Number:</label>
+        <input type="number" id="rollno" name="rollno" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" id="date" name="dob" required>
+
+        <div class="section-title">Courses</div>
+        <div class="courses">
+            <label><input type="radio" name="courses" value="Java"> Java</label>
+            <label><input type="radio" name="courses" value="Python"> Python</label>
+            <label><input type="radio" name="courses" value="C++"> C++</label>
+            <label><input type="radio" name="courses" value="Web Development"> Web Development</label>
+        </div>
+
+        <div class="section-title">Address</div>
+
+        <label for="houseno">House No:</label>
+        <input type="number" id="houseno" name="address.houseno" required>
+
+        <label for="village">Village:</label>
+        <input type="text" id="village" name="address.village" required>
+
+        <label for="district">District:</label>
+        <input type="text" id="district" name="address.district" required>
+
+        <label for="state">State:</label>
+        <input type="text" id="state" name="address.state" required>
+
+        <label for="pincode">Pincode:</label>
+        <input type="number" id="pincode" name="address.pincode" required>
+
+        <button type="submit">Submit</button>
+    </form>
+    <form action="/userDetails" method="get">
+        <button type="submit">Get All Users</button>
+    </form>
+
+</div>
+</body>
+</html>
